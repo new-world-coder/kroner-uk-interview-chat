@@ -1,0 +1,88 @@
+.item {
+  list-style: none;
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin: 0 0 12px;
+  max-width: 760px;
+}
+
+.user {
+  background: var(--user-bg);
+  margin-left: auto;
+  max-width: 560px;
+}
+
+.assistant {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.role {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.stopped,
+.failed {
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-weight: 600;
+}
+
+.stopped {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.failed {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+:global([data-show-renders='false']) .renders {
+  display: none;
+}
+
+.renders {
+  margin-left: auto;
+  font-family: var(--mono);
+  background: var(--code-bg);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+.userText {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.caret {
+  display: inline-block;
+  width: 8px;
+  height: 1em;
+  background: var(--accent);
+  vertical-align: text-bottom;
+  animation: blink 1s steps(2) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+}
